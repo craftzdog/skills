@@ -69,7 +69,12 @@ own when a task matches. You can also invoke one explicitly by name (e.g. `/gril
 
 ## Sources & licensing
 
-These skills are collected from their respective upstream projects — see the
-source link next to each skill. Licensing follows each upstream repository: the `vercel-*`
-skills are MIT (Vercel Labs), and `coding-standards`, `backend-patterns`, and
-`modern-web-guidance` carry the license of their source repos.
+Original skills in this repo (`find-docs`, `handoff`, `inkdrop`, `work-report`) are
+released under the [MIT License](LICENSE) © Takuya Matsuyama.
+
+The remaining skills are collected from their respective upstream projects — see the
+source link next to each skill — and remain under their original licenses:
+`coding-standards` / `backend-patterns` ([affaan-m/ECC](https://github.com/affaan-m/ECC), MIT),
+`grill-me` ([mattpocock/skills](https://github.com/mattpocock/skills), MIT),
+the `vercel-*` skills ([vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills), MIT),
+and `modern-web-guidance` ([GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance), Apache-2.0).
