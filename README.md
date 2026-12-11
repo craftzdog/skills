@@ -23,25 +23,19 @@ from this repo:
 npx skills@latest add craftzdog/skills
 ```
 
-### Manually
+### With APM
 
-Agents that support the `SKILL.md` format discover skills placed under a `skills/`
-directory in either scope:
-
-- **Personal** — `~/.claude/skills/` (available across all your projects)
-- **Project** — `.claude/skills/` (shared with a specific repo)
-
-Copy or symlink an individual skill folder (the one containing `SKILL.md`) into one
-of those locations:
+[APM](https://github.com/microsoft/apm) (Agent Package Manager) installs the same
+layout and records the dependency in your project's `apm.yml`, so a bare
+`apm install` on another machine gets the same skills:
 
 ```bash
-# Make a single skill available across all your projects
-ln -s "$PWD/skills/translate-ui-to-japanese" ~/.claude/skills/translate-ui-to-japanese
-```
+# All skills
+apm install craftzdog/skills
 
-The agent reads each skill's `name` and `description` and activates the skill on its
-own when a task matches. You can also invoke one explicitly by name (e.g.
-`/translate-ui-to-japanese`).
+# A single skill
+apm install craftzdog/skills --skill translate-ui-to-japanese
+```
 
 ## License
 
