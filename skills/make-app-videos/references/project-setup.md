@@ -35,7 +35,14 @@ scripts/              recording scripts, upload scripts
 **Narration.** `narration.json` is a list of lines:
 
 ```json
-[{ "id": "intro", "text": "Let's see what's new in version six point four!", "caption": "Let's see what's new in v6.4!", "duration": 5.86 }]
+[
+  {
+    "id": "intro",
+    "text": "Let's see what's new in version six point four!",
+    "caption": "Let's see what's new in v6.4!",
+    "duration": 5.86
+  }
+]
 ```
 
 `text` is spoken, `caption` is shown when it differs, and `duration` is written by `tts.mjs`. A

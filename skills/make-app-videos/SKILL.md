@@ -12,12 +12,12 @@ brings the content (release notes, a script, an article) and the taste (assets a
 
 ## Pick the kind of video
 
-| The user wants                                      | Presenter           | Read                                                       |
-| --------------------------------------------------- | ------------------- | ---------------------------------------------------------- |
-| A release video: intro, one scene per feature, outro | Mascot, TTS voice   | [references/narrated-video.md](references/narrated-video.md) |
-| A tutorial or user-manual video, 20 to 40 seconds    | Mascot, TTS voice   | [references/narrated-video.md](references/narrated-video.md) |
-| A release video with the developer on camera         | The developer       | [references/talk-video.md](references/talk-video.md)         |
-| A talk or vlog: an article read to the camera        | The developer       | [references/talk-video.md](references/talk-video.md)         |
+| The user wants                                       | Presenter         | Read                                                         |
+| ---------------------------------------------------- | ----------------- | ------------------------------------------------------------ |
+| A release video: intro, one scene per feature, outro | Mascot, TTS voice | [references/narrated-video.md](references/narrated-video.md) |
+| A tutorial or user-manual video, 20 to 40 seconds    | Mascot, TTS voice | [references/narrated-video.md](references/narrated-video.md) |
+| A release video with the developer on camera         | The developer     | [references/talk-video.md](references/talk-video.md)         |
+| A talk or vlog: an article read to the camera        | The developer     | [references/talk-video.md](references/talk-video.md)         |
 
 A small update suits the mascot: nobody has to film. Big news suits the developer on camera. Both
 can share one scene list, so one release can give both videos.
@@ -92,16 +92,16 @@ In this skill's `scripts/` folder. Run the Node ones from the root of the Remoti
 Python ones with `uv run` and `python -I`. The cut scripts need ffmpeg, and the transcription ones
 need [mlx-whisper](https://github.com/ml-explore/mlx-examples/tree/main/whisper) (Apple Silicon).
 
-| Script                                    | What it does                                                         |
-| ----------------------------------------- | -------------------------------------------------------------------- |
-| `tts.mjs`                                 | Narration lines to MP3s with Gemini TTS, and each line's duration    |
-| `utterances.py`                           | Transcribes a talk one utterance at a time, so retakes show up       |
-| `cut.py`                                  | Takes to keep → frame-exact keep ranges, a preview WAV, section lengths |
-| `trim_pauses.py`, `cut_fillers.py`        | Shorten long pauses; cut "uh" where it is quiet on both sides        |
-| `joins.py`, `settle_joins.py`             | List the joins of a cut by loudness; move loud ones to silence       |
-| `render_cut.py`, `render_preview.py`      | Render the cut as ProRes 422, or some sections at 1080p              |
-| `srt.py`                                  | Subtitles from a word-timed transcript of the cut                    |
-| `retime.py`                               | Move slide cues and subtitles from one cut to another                |
-| `stills.sh`                               | Overlay stills over the footage, tiled into one sheet                |
-| `screenshot.mjs`, `record_page.mjs`, `frames_to_movie.py` | Capture a web page as a PNG, or an animated one as a movie |
-| `thumbnail.html`                          | A thumbnail: two lines of text over a frame of the footage           |
+| Script                                                    | What it does                                                            |
+| --------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `tts.mjs`                                                 | Narration lines to MP3s with Gemini TTS, and each line's duration       |
+| `utterances.py`                                           | Transcribes a talk one utterance at a time, so retakes show up          |
+| `cut.py`                                                  | Takes to keep → frame-exact keep ranges, a preview WAV, section lengths |
+| `trim_pauses.py`, `cut_fillers.py`                        | Shorten long pauses; cut "uh" where it is quiet on both sides           |
+| `joins.py`, `settle_joins.py`                             | List the joins of a cut by loudness; move loud ones to silence          |
+| `render_cut.py`, `render_preview.py`                      | Render the cut as ProRes 422, or some sections at 1080p                 |
+| `srt.py`                                                  | Subtitles from a word-timed transcript of the cut                       |
+| `retime.py`                                               | Move slide cues and subtitles from one cut to another                   |
+| `stills.sh`                                               | Overlay stills over the footage, tiled into one sheet                   |
+| `screenshot.mjs`, `record_page.mjs`, `frames_to_movie.py` | Capture a web page as a PNG, or an animated one as a movie              |
+| `thumbnail.html`                                          | A thumbnail: two lines of text over a frame of the footage              |

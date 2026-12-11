@@ -1,0 +1,12 @@
+{
+  "name": "craftzdog-skills",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "format": "oxfmt",
+    "format:check": "oxfmt --check"
+  },
+  "devDependencies": {
+    "oxfmt": "^0.82.0"
+  }
+}

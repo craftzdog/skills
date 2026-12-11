@@ -10,14 +10,14 @@ retakes and blanks, with slides beside them that show what they are talking abou
 `<skill>` below is this skill's folder. Files are made next to the footage, `<footage>` being its
 name without the extension:
 
-| File                             | What it is                                         |
-| -------------------------------- | -------------------------------------------------- |
-| `<footage> (pilot).mp4`          | The first two minutes with slides, 1080p           |
-| `<footage> (cut).mov`            | The footage without retakes and blanks, ProRes 422 |
-| `<footage> (overlay).mov`        | The slides on transparency, ProRes 4444            |
-| `<footage> (cut).srt`            | Subtitles for the cut, one file per language       |
-| `<footage> (final).mp4`          | Cut + slides + music, to upload                    |
-| `<footage> (cut).takes.json` etc. | The cut lists, to render the same cut again       |
+| File                              | What it is                                         |
+| --------------------------------- | -------------------------------------------------- |
+| `<footage> (pilot).mp4`           | The first two minutes with slides, 1080p           |
+| `<footage> (cut).mov`             | The footage without retakes and blanks, ProRes 422 |
+| `<footage> (overlay).mov`         | The slides on transparency, ProRes 4444            |
+| `<footage> (cut).srt`             | Subtitles for the cut, one file per language       |
+| `<footage> (final).mp4`           | Cut + slides + music, to upload                    |
+| `<footage> (cut).takes.json` etc. | The cut lists, to render the same cut again        |
 
 The render commands use Apple's VideoToolbox encoders. On another system, replace
 `prores_videotoolbox` with `prores_ks` and `hevc_videotoolbox` with `libx265`.

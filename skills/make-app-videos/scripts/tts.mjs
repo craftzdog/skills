@@ -76,7 +76,7 @@ export async function synthesize({ text, voice, style }, attempt = 0) {
  */
 export function wavDurationSeconds(wav) {
   let byteRate
-  for (let offset = 12; offset + 8 <= wav.length; ) {
+  for (let offset = 12; offset + 8 <= wav.length;) {
     const chunkId = wav.toString('ascii', offset, offset + 4)
     const chunkSize = wav.readUInt32LE(offset + 4)
     if (chunkId === 'fmt ') {
