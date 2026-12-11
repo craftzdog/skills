@@ -1,0 +1,70 @@
+<!doctype html>
+<!-- A YouTube thumbnail: put the frame next to this file as base.png, edit the two lines of text,
+     then capture it with screenshot.mjs at 1920x1080. Set font-family to the font of your slides. -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #000;
+      }
+      .frame {
+        position: absolute;
+        inset: 0;
+        background: url(base.png) center / cover;
+        filter: saturate(1.1) contrast(1.05);
+      }
+      /* Darkens the side the text is on. For a presenter on the left, mirror the gradient and the text. */
+      .shade {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          rgb(4 8 12 / 82%) 0%,
+          rgb(4 8 12 / 70%) 38%,
+          rgb(4 8 12 / 0%) 68%
+        );
+      }
+      .text {
+        position: absolute;
+        left: 90px;
+        top: 50%;
+        translate: 0 -50%;
+        font-family: -apple-system, 'Helvetica Neue', sans-serif;
+        font-weight: 800;
+        line-height: 1.08;
+        color: #fff;
+        text-shadow: 0 6px 30px rgb(0 0 0 / 70%);
+        letter-spacing: 2px;
+      }
+      /* A stroke in the text colour thickens a font that has no heavy weight. */
+      .first {
+        font-size: 215px;
+        -webkit-text-stroke: 5px #fff;
+      }
+      .second {
+        font-size: 150px;
+        color: #ffd84a;
+        white-space: nowrap;
+        -webkit-text-stroke: 4px #ffd84a;
+      }
+      .arrow {
+        font-family: -apple-system, sans-serif;
+        margin-right: 18px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="frame"></div>
+    <div class="shade"></div>
+    <div class="text">
+      <div class="first">First line</div>
+      <div class="second"><span class="arrow">→</span>second line</div>
+    </div>
+  </body>
+</html>
