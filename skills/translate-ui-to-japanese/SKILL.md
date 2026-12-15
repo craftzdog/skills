@@ -34,6 +34,8 @@ words users already know from other apps.
 | Plain polite form about the user's own things                              | 使用中です                     | お使いです               |
 | A question about how the user feels is asked humbly                        | 気に入って頂けましたか？       | 気に入っていますか？     |
 | A one-sentence description has no closing 「。」                           | 再起動が必要です               | 再起動が必要です。       |
+| A time that has passed ends in 「前」, also in a compact form              | 5分前, 2時間前                 | 5分, 2時間               |
+| A date is written with 年, 月 and 日                                       | 2026年10月26日                 | 2026-10-26               |
 
 Notes on the table:
 
@@ -45,6 +47,10 @@ Notes on the table:
 - **Translate the meaning, not the word.** A short English label often needs one more word to
   be clear in Japanese, and a literal one often sounds foreign: "Sync" → データ同期,
   "Integrations" → 外部連携, "self-hosted server" → 自前のサーバー.
+- **A common English word in a label becomes katakana**, also when Japanese developers write
+  it in Latin letters among themselves: "Web development" → ウェブ開発, not Web開発.
+- **A one-word noun often needs a second word to say what it is about**: "Publishing" →
+  情報発信, not 発信.
 - **Katakana spelling follows the product**, one word at a time (エディタ but サーバー is fine
   if that is what the product uses). Do not normalise long vowel marks on your own.
 - **Leave these in the original language:** product and brand names, names that come from
@@ -65,7 +71,15 @@ Code that assembles English from pieces cannot be translated piece by piece.
   libraries), so the translator can move the element: `Press <kbd>{{key}}</kbd> to create` /
   `<kbd>{{key}}</kbd>で作成`.
 - **Plurals:** English needs `_one` and `_other`; Japanese only `_other`, and it usually wants
-  a counter word: `{{count}} notes` → `{{count}}件のノート`.
+  a counter word: `{{count}} notes` → `{{count}}件のノート`. The counter depends on the thing
+  counted (件 for records and results, 個 for objects such as connected agents, 人 for
+  people), so ask when you are not sure.
+- **Dates and times come from a formatter that takes the language**, not from a pattern
+  string: `Intl.DateTimeFormat` and `Intl.RelativeTimeFormat` already know both languages. A
+  compact format the app builds itself ("5m") needs its own Japanese form (5分前).
+- **Keep a list in the order the product gives it.** Sorting translated names puts katakana
+  before kanji, which means nothing to a reader, and a sort with no locale changes with the
+  user's system. Order by a key that is the same in every language.
 - **Drop English-only spacing.** Non-breaking spaces and the space before an icon or a key are
   there for English. Japanese text needs none of them.
 - **Lists of labels in code** (toolbar items, sort options, presets) should hold a message key,
@@ -73,6 +87,25 @@ Code that assembles English from pieces cannot be translated piece by piece.
 - **Say what stays English and why**: text that belongs to another package, text built outside
   the UI layer, dates and numbers that need a formatter. List them in your report instead of
   leaving the user to find them.
+
+## Translated content
+
+Some of what a product ships is content, not interface: note templates, sample documents,
+onboarding notes, email bodies. It is too long for a message catalog and is kept as one file per
+language.
+
+- **An item keeps one ID in every language.** Links, saved references and analytics point at
+  the item, not at one translation of it.
+- **An item with no translation yet falls back to the English one**, so a language can be
+  translated piece by piece and nothing disappears from a list.
+- **Names that label the content** (categories, section titles) are interface text. Put them
+  in the message catalog, and derive the grouping from something language-free, such as the
+  folder, instead of a name typed into each file.
+- **Make the build fail on a mismatch**: a translation with no original, two files for one
+  item, a language suffix nobody knows. A fallback to English hides a missing translation, so
+  a check has to find it.
+- **Everything that shows the content needs the language**, also the parts outside the UI: an
+  HTTP or agent API, a background process, a search index.
 
 ## Layout
 
