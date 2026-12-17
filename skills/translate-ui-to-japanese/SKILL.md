@@ -23,36 +23,47 @@ words users already know from other apps.
 
 ## Wording
 
-| Rule                                                                       | Write                          | Not                      |
-| -------------------------------------------------------------------------- | ------------------------------ | ------------------------ |
-| A button of only two kanji is too short to read as an action. Add 「する」 | 適用する, 保存する, 削除する   | 適用, 保存, 削除         |
-| A toggle names the thing it switches, because it also turns it off         | サイドバーの切り替え           | サイドバーに切り替え     |
-| A state that is still going on ends in 「中」                              | 進行中, 保留中, 選択中         | アクティブ, 保留         |
-| No space between Japanese and Latin letters or digits                      | AI連携, Inkdropを隠す, 1つ以上 | AI 連携, 1 つ以上        |
-| Full-width 「！」 and 「？」                                               | 削除しますか？この操作は…      | 削除しますか?この操作は… |
-| 「全て」 in kanji                                                          | 全てのノート                   | すべてのノート           |
-| Plain polite form about the user's own things                              | 使用中です                     | お使いです               |
-| A question about how the user feels is asked humbly                        | 気に入って頂けましたか？       | 気に入っていますか？     |
-| A one-sentence description has no closing 「。」                           | 再起動が必要です               | 再起動が必要です。       |
-| A time that has passed ends in 「前」, also in a compact form              | 5分前, 2時間前                 | 5分, 2時間               |
-| A date is written with 年, 月 and 日                                       | 2026年10月26日                 | 2026-10-26               |
+| Rule                                                                       | Write                              | Not                                  |
+| -------------------------------------------------------------------------- | ---------------------------------- | ------------------------------------ |
+| A button of only two kanji is too short to read as an action. Add 「する」 | 適用する, 保存する, 削除する       | 適用, 保存, 削除                     |
+| A toggle names the thing it switches, because it also turns it off         | サイドバーの切り替え               | サイドバーに切り替え                 |
+| A state that is still going on ends in 「中」                              | 進行中, 保留中, 選択中             | アクティブ, 保留                     |
+| No space between Japanese and Latin letters or digits                      | AI連携, Inkdropを隠す, 1つ以上     | AI 連携, 1 つ以上                    |
+| Full-width 「！」 and 「？」                                               | 削除しますか？この操作は…          | 削除しますか?この操作は…             |
+| 「全て」 in kanji                                                          | 全てのノート                       | すべてのノート                       |
+| Plain polite form about the user's own things                              | 使用中です                         | お使いです                           |
+| A question about how the user feels is asked humbly                        | 気に入って頂けましたか？           | 気に入っていますか？                 |
+| A one-sentence text has no closing 「。」                                  | おかえりなさい, 再起動が必要です   | おかえりなさい。, 再起動が必要です。 |
+| An IT term for a thing or a role drops the final 「ー」                    | サーバ, ユーザ, フォルダ, ブラウザ | サーバー, ユーザー, フォルダー       |
+| A time that has passed ends in 「前」, also in a compact form              | 5分前, 2時間前                     | 5分, 2時間                           |
+| A date is written with 年, 月 and 日                                       | 2026年10月26日                     | 2026-10-26                           |
 
 Notes on the table:
 
 - **「する」 is for action buttons.** Menu items, headings, tabs, badges and status names stay
   as nouns (終了, 完了, 公式).
-- **Keep 「。」 when a text has two or more sentences**, so the reader can see where one ends.
+- **The 「。」 rule covers every one-sentence text**: descriptions, greetings, notices, validation
+  and error messages. Keep 「。」 when a text has two or more sentences, so the reader can see
+  where one ends, and in a paragraph of prose. A short greeting in two parts reads better joined:
+  さようなら、どうぞお元気で.
+- **A message placed inside another one must still read well without its 「。」.** When
+  `{{message}}` is followed by more text, put a space after it.
 - **A half-width `?` or `!` has no space after it**, so the next sentence runs into it.
   Full-width marks carry their own spacing.
 - **Translate the meaning, not the word.** A short English label often needs one more word to
   be clear in Japanese, and a literal one often sounds foreign: "Sync" → データ同期,
-  "Integrations" → 外部連携, "self-hosted server" → 自前のサーバー.
+  "Integrations" → 外部連携, "self-hosted server" → 自前のサーバ.
 - **A common English word in a label becomes katakana**, also when Japanese developers write
   it in Latin letters among themselves: "Web development" → ウェブ開発, not Web開発.
 - **A one-word noun often needs a second word to say what it is about**: "Publishing" →
   情報発信, not 発信.
-- **Katakana spelling follows the product**, one word at a time (エディタ but サーバー is fine
-  if that is what the product uses). Do not normalise long vowel marks on your own.
+- **Only IT terms lose the final 「ー」**, mostly English words in -er, -or and -ar: サーバ, ユーザ,
+  プロバイダ, コンピュータ, インストーラ, ヘッダ, フィルタ. Everyday words keep it: メニュー, アバター,
+  エラー, キー, コピー, プレビュー, サイドバー, ニュースレター. A 「ー」 inside a word always stays
+  (サーバ, not サバ).
+- **Change long vowel marks word by word, from a list**, never with a pattern that strips every
+  final 「ー」: it would also turn メニュー into メニュ. List the katakana words that end in 「ー」
+  first, sort them into the two groups, and ask about the ones you are not sure of.
 - **Leave these in the original language:** product and brand names, names that come from
   plugins or user data, keyboard keys, code, and file formats.
 
@@ -70,6 +81,9 @@ Code that assembles English from pieces cannot be translated piece by piece.
   in the middle becomes one message with tags (`<Trans>` in react-i18next, rich text in other
   libraries), so the translator can move the element: `Press <kbd>{{key}}</kbd> to create` /
   `<kbd>{{key}}</kbd>で作成`.
+- **Translate a server's error by its code, not by its text.** The wording can change at any time.
+  If the server sends only English text, propose a stable code next to the message, and show the
+  server's message when the code is unknown.
 - **Plurals:** English needs `_one` and `_other`; Japanese only `_other`, and it usually wants
   a counter word: `{{count}} notes` → `{{count}}件のノート`. The counter depends on the thing
   counted (件 for records and results, 個 for objects such as connected agents, 人 for
@@ -116,6 +130,9 @@ but taller per line. Look at the result in the running app, not only in the cata
   which never happens to the one-word English label. Give such a label `white-space: nowrap`.
 - **Punctuation can land at the start of a line** when it follows an element that does not
   break (an icon with a label, a badge). Put the 「、」 inside that element's text.
+- **A long value can squeeze the text next to it.** In a row with a label, a description and the
+  current value, a Japanese value is often longer than the English one ("Off at cursor" →
+  カーソル位置ではオフ). Put the description on its own line at full width.
 - **Check the narrow places:** sidebars, table headers, buttons side by side, tooltips, and the
   smallest window size.
 
